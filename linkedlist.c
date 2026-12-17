@@ -21,39 +21,53 @@ NODE insert_front(NODE first,int item)
 }
 NODE delete_front(NODE first)
 {
-          NODE temp;
           if(first==NULL)
           {
                     printf("List is empty\n");
-                    return NULL;
           }
-          temp=first;
-          first -> next =first;
+          NODE temp=first;
+          first = first -> next;
           printf("Deleted element :%d\n",temp -> data);
           free(temp);
+          return first;
 }
 void  display(NODE first)
 {
           if(first==NULL)
           {
                     printf("List is empty\n");
-                    return;
           }
           else
           {
-                    printf("List:");
-                    for(;first=!NULL;first=first->next)
+                    printf("List:\t");
+                    for(; first!= NULL; first = first -> next)
                     {
-                              printf("%d",first -> data);
-                              return;
+                              printf("%d\t",first -> data);
                     }
+                    printf("\n");
           }
+}
+int countof(NODE first)
+{
+  int c=0;
+  while(first != NULL)
+  {
+    c++;
+    first = first -> next;
+  }
+  return c;
+}
+NODE insert_rear(NODE last,int item)
+{
+    NODE temp=getnode(item);
+    temp -> next = last;
+    return temp;
 }
 void main()
 {
-          NODE first=NULL,temp;
-          int choice,item,i=1;
-          while(i=1)
+          NODE first=NULL,temp,last=NULL;
+          int choice,item,i=1,count;
+          while(1)
           {
                     printf("----Linked list demo----\n");
                     printf("1.Insert at front\n2.Delete at front\n3.Display\n4.Exit\nEnter your choice\n");
@@ -62,20 +76,24 @@ void main()
                     {
                               printf("Enter the element to be inserted\t");
                               scanf("%d",&item);
-                              temp = insert_front(first,item);
+                              first=insert_front(first,item);
                     }
                     else if(choice==2)
                     {
-                              delete_front(first);
+                              first=delete_front(first);
                     }
                     else if(choice==3)
                     {
                               display(first);
                     }
+                    else if(choice == 5)
+                    {
+                        count = countof(first);
+                        printf("The total number of nodes = %d\n",count);
+                    }
                     else if(choice==4)              
                     {
                               exit(0);
-                              i=0;
                     }
                     else
                     {                 
